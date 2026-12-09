@@ -76,6 +76,21 @@ python predict.py --values 17.99 10.38 122.8 ...
   - `worst area`: `r = -0.7338`
   *(Negative correlation indicates larger size and concavity values are associated with `0 = malignant`.)*
 
+### Key EDA Insights
+
+**Five informative features:**
+1. `worst concave points` — Correlation with target: -0.7936
+2. `worst perimeter` — Correlation with target: -0.7829
+3. `mean concave points` — Correlation with target: -0.7766
+4. `worst radius` — Correlation with target: -0.7765
+5. `mean perimeter` — Correlation with target: -0.7426
+
+**Two observations:**
+
+1. The dataset has a moderate class imbalance: 212 malignant samples (37.26%) and 357 benign samples (62.74%). Therefore, stratified splitting and cross-validation were used to preserve class proportions.
+
+2. Features related to tumor size and shape, particularly perimeter, radius, and concave points, show strong negative correlations with the target. Since malignant is encoded as 0, higher values of these features are associated with malignant cases.
+
 ## Preprocessing & Leakage Prevention
 
 - **Split Before Preprocessing:** Data is split into **80% training (`455` samples)** and **20% test (`114` samples)** using `train_test_split(..., stratify=y, random_state=42)` before any scaling or imputation:
@@ -140,3 +155,7 @@ Evaluated **once** on the untouched held-out test set (`n = 114`):
 - **Dataset Size & Scope:** The dataset contains `569` samples from a single historical cohort (fine-needle aspirate digitized images from Wisconsin) and may not generalize across different imaging protocols, equipment, or patient demographics.
 - **Static Threshold (`0.50`):** Predictions use scikit-learn's default `0.50` probability cutoff; clinical deployment would require domain-specific threshold calibration and probability calibration checks.
 - **Disclaimer:** This project is for **educational and technical assessment purposes only**. It is **not** a certified medical device and must **not** be used for clinical diagnosis or patient treatment decisions.
+
+## AI Assistance Disclosure
+
+Antigravity and ChatGPT were used as AI-assisted tools during project development for coding support, debugging, implementation guidance, and documentation review. The project code and execution results were reviewed and verified before submission. Model selection, evaluation results, and project decisions are documented based on actual execution.
